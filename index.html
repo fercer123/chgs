@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recorrido Virtual - Chalet Gorosave</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Franja institucional de colores (Gobierno de Lerdo 2025-2028) -->
+    <div class="color-stripe">
+      <div class="stripe s-teal"></div>
+      <div class="stripe s-yellow"></div>
+      <div class="stripe s-magenta"></div>
+      <div class="stripe s-green"></div>
+      <div class="stripe s-navy"></div>
+    </div>
+
+    <header class="navbar">
+      <h1>Museo Chalet Gorosave</h1>
+      <span class="subtext">Recorrido Virtual — Lerdo 2025-2028</span>
+    </header>
+
+    <main class="container">
+      <aside class="sidebar">
+        <!-- Ficha de Información de la Sala Activa -->
+        <div class="room-info-card">
+          <h2 id="roomTitle" class="room-title">Cargando sala...</h2>
+          <p id="roomDesc" class="room-desc">
+            Espere un momento mientras se procesa la vista panorámica.
+          </p>
+        </div>
+
+        <!-- Menú de Selección Dinámico de Salas -->
+        <h3 class="section-title">Salas del Museo</h3>
+        <ul id="roomList"></ul>
+
+        <!-- Botones de Navegación Secuencial -->
+        <h3 class="section-title">Navegación</h3>
+        <div class="nav-buttons">
+          <button id="btnPrev" class="btn btn-secondary">← Anterior</button>
+          <button id="btnNext" class="btn btn-primary">Siguiente →</button>
+        </div>
+
+        <input type="file" id="imageLoader" accept="image/*" multiple />
+      </aside>
+
+      <section class="viewer-container">
+        <div class="viewer-toolbar">
+          <button id="btnZoomIn" class="tool-btn" title="Acercar">+</button>
+          <button id="btnZoomOut" class="tool-btn" title="Alejar">-</button>
+          <button id="btnReset" class="tool-btn" title="Restablecer">⟲</button>
+          <button
+            id="btnPickSpot"
+            class="tool-btn"
+            title="Modo etiqueta (sacar coordenadas X, Y)"
+          >
+            XY
+          </button>
+        </div>
+
+        <!-- Escenario del Visor Panorámico (Delimitado sin cortes) -->
+        <div class="viewer-stage" id="viewerStage">
+          <img
+            id="panoramicImage"
+            src=""
+            alt="Vista Panorámica"
+            draggable="false"
+          />
+          <div id="hotspotsLayer" class="hotspots-layer"></div>
+          <div id="hotspotsLayerClone" class="hotspots-layer"></div>
+
+          <!-- Tarjeta flotante de información de la etiqueta -->
+          <div id="hotspotCard" class="hotspot-card" hidden>
+            <button
+              type="button"
+              id="btnCloseHotspot"
+              class="hotspot-card-close"
+              aria-label="Cerrar etiqueta"
+            >
+              ✕
+            </button>
+            <h4 id="hotspotCardTitle" class="hotspot-card-title"></h4>
+            <p id="hotspotCardDesc" class="hotspot-card-desc"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

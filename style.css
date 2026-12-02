@@ -1,0 +1,365 @@
+/* Paleta de colores oficial del Manual de Identidad Visual (Gobierno de Lerdo 2025-2028) */
+:root {
+  --c-teal: #067e44;
+  --c-yellow: #f5b70c;
+  --c-magenta: #cd2071;
+  --c-green: #7fa92a;
+  --c-dark-blue: #024269;
+  --gray-7c: #7c7b7b;
+  --gray-9c: #9c9b9b;
+  --gray-d9: #d9d9d9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f6f8;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.color-stripe {
+  display: flex;
+  height: 6px;
+  width: 100%;
+}
+
+.stripe {
+  flex: 1;
+}
+
+.s-teal {
+  background-color: var(--c-teal);
+}
+
+.s-yellow {
+  background-color: var(--c-yellow);
+}
+
+.s-magenta {
+  background-color: var(--c-magenta);
+}
+
+.s-green {
+  background-color: var(--c-green);
+}
+
+.s-navy {
+  background-color: var(--c-dark-blue);
+}
+
+.navbar {
+  background-color: var(--c-dark-blue);
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.navbar h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.navbar .subtext {
+  color: var(--c-yellow);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.container {
+  display: flex;
+  flex: 1;
+  gap: 1rem;
+  padding: 1rem;
+  height: calc(100vh - 60px);
+}
+
+.sidebar {
+  width: 340px;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 1.2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-top: 4px solid var(--c-teal);
+  overflow-y: auto;
+}
+
+.room-info-card {
+  background-color: #f9fafb;
+  border: 1px solid var(--gray-d9);
+  border-left: 4px solid var(--c-magenta);
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.room-title {
+  color: var(--c-dark-blue);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.room-desc {
+  color: var(--gray-7c);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.section-title {
+  font-size: 0.95rem;
+  color: var(--c-dark-blue);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--gray-d9);
+  padding-bottom: 0.4rem;
+}
+
+#roomList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+#roomList li {
+  padding: 0.6rem 0.8rem;
+  background-color: #fff;
+  border: 1px solid var(--gray-d9);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+}
+
+#roomList li:hover {
+  background-color: #f0f4f8;
+  border-color: var(--c-teal);
+}
+
+#roomList li.active {
+  background-color: var(--c-yellow);
+  color: #000;
+  font-weight: bold;
+  border-color: var(--c-yellow);
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background-color: var(--c-green);
+  color: #fff;
+  flex: 1;
+}
+
+.btn-secondary {
+  background-color: var(--c-teal);
+  color: #fff;
+  flex: 1;
+}
+
+.btn-file {
+  background-color: var(--c-magenta);
+  color: #fff;
+  display: block;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.viewer-container {
+  flex: 1;
+  background-color: #111;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.viewer-toolbar {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 20;
+  display: flex;
+  gap: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px);
+  padding: 0.4rem;
+  border-radius: 6px;
+}
+
+.tool-btn {
+  background-color: var(--c-dark-blue);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tool-btn:hover {
+  background-color: var(--c-teal);
+}
+
+.viewer-stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  cursor: grab;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewer-stage:active {
+  cursor: grabbing;
+}
+
+.placeholder-msg {
+  color: #fff;
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 2rem;
+  z-index: 2;
+}
+
+#panoramicImage,
+#panoramicImageClone {
+  position: absolute;
+  height: 100%;
+  width: auto;
+  max-height: none;
+  max-width: none;
+  user-select: none;
+  image-rendering: -webkit-optimize-contrast;
+  backface-visibility: hidden;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Capa de etiquetas sincronizada con el bucle infinito y zoom */
+.hotspots-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+.hotspot-pin {
+  position: absolute;
+  pointer-events: auto;
+  --pin-scale: 1;
+  transform: translate(-50%, -50%) scale(var(--pin-scale));
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background-color: var(--c-magenta);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.hotspot-pin:hover,
+.hotspot-pin.active {
+  background-color: var(--c-yellow);
+  color: #000;
+  box-shadow: 0 0 0 3px rgba(245, 183, 12, 0.45);
+}
+
+/* Tarjeta flotante con la información de la estantería o pieza */
+.hotspot-card {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  max-width: 360px;
+  background-color: #fff;
+  color: #333;
+  border-radius: 8px;
+  border-left: 5px solid var(--c-teal);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  padding: 0.9rem 2.2rem 0.9rem 1rem;
+  z-index: 25;
+  cursor: default;
+}
+
+.hotspot-card-close {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.6rem;
+  background: transparent;
+  border: none;
+  color: var(--c-dark-blue);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hotspot-card-title {
+  color: var(--c-dark-blue);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.hotspot-card-desc {
+  color: var(--gray-7c);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
